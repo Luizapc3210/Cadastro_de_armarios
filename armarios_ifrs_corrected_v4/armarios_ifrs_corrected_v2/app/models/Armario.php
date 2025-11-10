@@ -60,10 +60,8 @@ class Armario {
                 WHERE id = :id";
         $stmt = $this->db->prepare($sql);
 
-        // O status já está sendo validado no controller, mas vamos garantir que seja salvo corretamente
         $status = $data['status'];
         
-        // Tratar aluno_id, data_ocupacao e data_devolucao para NULL se vazios
         $aluno_id = empty($data['aluno_id']) ? null : $data['aluno_id'];
         $data_ocupacao = empty($data['data_ocupacao']) ? null : $data['data_ocupacao'];
         $data_devolucao = empty($data['data_devolucao']) ? null : $data['data_devolucao'];

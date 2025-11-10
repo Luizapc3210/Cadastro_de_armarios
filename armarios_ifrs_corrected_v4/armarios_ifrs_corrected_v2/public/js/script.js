@@ -1,8 +1,5 @@
-// Arquivo JavaScript principal para interações do front-end
 document.addEventListener('DOMContentLoaded', function() {
-    // Adicionar validações de formulário ou interações AJAX aqui
     
-    // Exemplo de validação de formulário Bootstrap
     (function() {
       'use strict';
       window.addEventListener('load', function() {

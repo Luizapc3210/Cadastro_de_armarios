@@ -24,7 +24,6 @@ class AuthController {
 
             $usuario = $this->usuarioModel->getByEmail($email);
 
-            // CORREÇÃO DE CONTORNO: Usando comparação de senha em texto simples (INSEGURO, mas funciona no seu ambiente)
             if ($usuario && $senha === $usuario['senha_hash']) {
                 $_SESSION['usuario_id'] = $usuario['id'];
                 $_SESSION['usuario_nome'] = $usuario['nome'];

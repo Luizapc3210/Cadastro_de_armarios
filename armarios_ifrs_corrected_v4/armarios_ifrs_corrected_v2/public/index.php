@@ -6,11 +6,9 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-// Define o controlador e a ação padrão
 $controllerName = filter_input(INPUT_GET, 'controller', FILTER_SANITIZE_STRING) ?: (isset($_SESSION['usuario_id']) ? 'dashboard' : 'auth');
 $actionName = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_STRING) ?: 'index';
 
-// Se o controller for 'auth', a ação padrão é 'login'
 if ($controllerName === 'auth' && $actionName === 'index') {
     $actionName = 'login';
 }
@@ -34,7 +32,7 @@ if (isset($controllers[$controllerName])) {
         
         $controller = new $controllerClass();
         
-        // Verifica se a ação existe no controller
+        // Se a ação existe no controller
         if (method_exists($controller, $actionName)) {
             $controller->$actionName();
         } else {
@@ -43,7 +41,7 @@ if (isset($controllers[$controllerName])) {
             echo "Erro 404: Ação '$actionName' não encontrada no controlador '$controllerName'.";
         }
     } else {
-        // Arquivo do controller não encontrado
+        // Arquivo não encontrado
         http_response_code(404);
         echo "Erro 404: Controlador '$controllerName' não encontrado (arquivo '$controllerFile' não existe).";
     }

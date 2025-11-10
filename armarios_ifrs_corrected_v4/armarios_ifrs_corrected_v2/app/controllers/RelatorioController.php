@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../models/Armario.php';
 require_once __DIR__ . '/../../config/config.php';
-// Define o caminho da pasta de fontes antes de incluir o FPDF
 define('FPDF_FONTPATH', __DIR__ . '/../../vendor/fpdf/font/');
 require_once __DIR__ . '/../../vendor/fpdf/fpdf.php'; 
 
@@ -27,10 +26,11 @@ class RelatorioController {
     public function gerar() {
         $armarios = $this->armarioModel->getAll();
 
+        date_default_timezone_set('America/Sao_Paulo');
         $pdf = new FPDF();
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 16);
-        $pdf->Cell(0, 10, APP_NAME . ' - Relatório de Armários', 0, 1, 'C');
+        $pdf->Cell(0, 10, APP_NAME . utf8_decode(' - Relatório de Armários'), 0, 1, 'C');
         $pdf->SetFont('Arial', '', 10);
         $pdf->Cell(0, 5, 'Gerado em: ' . date('d/m/Y H:i:s'), 0, 1, 'C');
         $pdf->Ln(10);
@@ -38,11 +38,11 @@ class RelatorioController {
         // Cabeçalho da Tabela
         $pdf->SetFont('Arial', 'B', 10);
         $pdf->SetFillColor(200, 220, 255);
-        $pdf->Cell(20, 7, 'Número', 1, 0, 'C', true);
-        $pdf->Cell(40, 7, 'Localização', 1, 0, 'C', true);
-        $pdf->Cell(25, 7, 'Status', 1, 0, 'C', true);
-        $pdf->Cell(50, 7, 'Aluno Responsável', 1, 0, 'C', true);
-        $pdf->Cell(45, 7, 'Matrícula', 1, 1, 'C', true);
+        $pdf->Cell(20, 7, utf8_decode('Número'), 1, 0, 'C', true);
+        $pdf->Cell(40, 7, utf8_decode('Localização'), 1, 0, 'C', true);
+        $pdf->Cell(25, 7, utf8_decode('Status'), 1, 0, 'C', true);
+        $pdf->Cell(50, 7, utf8_decode('Aluno Responsável'), 1, 0, 'C', true);
+        $pdf->Cell(45, 7, utf8_decode('Matrícula'), 1, 1, 'C', true);
 
         // Dados da Tabela
         $pdf->SetFont('Arial', '', 10);

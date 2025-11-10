@@ -13,6 +13,7 @@ if (session_status() == PHP_SESSION_NONE) {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/style.css">
+        <link rel="icon" href="<?php echo BASE_URL; ?>img/if_logo.png" type="image/png">
     </head>
     <body>
         <?php if (isset($_SESSION['usuario_id'])): ?>

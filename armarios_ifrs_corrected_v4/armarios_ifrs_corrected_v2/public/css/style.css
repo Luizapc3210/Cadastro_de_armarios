@@ -1,6 +1,5 @@
-/* Estilos básicos para o projeto */
 body {
-    padding-top: 56px; /* Espaço para a navbar fixa do Bootstrap */
+    padding-top: 56px; 
     background-color: #f8f9fa;
 }
 
